@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/scraper_console.css' %}?v=1">
+    <script defer src="{% static 'js/scraper_console.js' %}?v=1"></script>
+</head>
+<body>
+    <div class="sr-only">
+        Distributed Web Scraper Command Center with Django JSON APIs, worker
+        monitoring, queue controls, extraction results, logs, retries, and CSV-ready output.
+    </div>
+    <div id="scraper-console"></div>
+</body>
+</html>

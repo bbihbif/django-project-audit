@@ -1,0 +1,216 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} | CV</title>
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="{% static 'css/cv.css' %}?v=3">
+    <script defer src="{% static 'js/main.js' %}?v=2"></script>
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="{{ profile.name }} home">
+            <span class="brand-mark">OS</span>
+            <span>{{ profile.name }}</span>
+        </a>
+        <div class="header-actions">
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="/scraper/">Scraper</a>
+                <a href="/notification-engine/">Notifications</a>
+                <a href="/file-processing/">Files</a>
+                <a href="/business-landing/">Landing</a>
+                <a href="/learning-tracker/">Tracker</a>
+                <a href="#recommendation">Recommendation</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+                <span aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero-section">
+            <div class="hero-copy" data-reveal>
+                <p class="eyebrow">{{ profile.location }}</p>
+                <h1>{{ profile.name }}</h1>
+                <p class="role">
+                    <span>{{ profile.role }}</span>
+                </p>
+                <p class="summary">{{ profile.summary }}</p>
+                <div class="hero-actions" aria-label="Contact links">
+                    <a class="primary-action" href="mailto:{{ profile.email }}">Email Me</a>
+                    <a class="secondary-action" href="#projects">View Projects</a>
+                    <button class="print-action" type="button" onclick="window.print()">Print CV</button>
+                </div>
+            </div>
+
+            <div class="profile-panel interactive-card" aria-label="Profile snapshot" data-tilt data-reveal>
+                <div class="portrait" aria-hidden="true">
+                    <span>OS</span>
+                </div>
+                <dl class="quick-facts">
+                    {% for item in highlights %}
+                        <div>
+                            <dt>{{ item.label }}</dt>
+                            <dd>{{ item.value }}</dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            </div>
+        </section>
+
+        <section class="stats-strip" aria-label="Profile numbers" data-reveal>
+            {% for item in stats %}
+                <article>
+                    <strong data-count="{{ item.count }}" data-suffix="{{ item.suffix }}">0{{ item.suffix }}</strong>
+                    <span>{{ item.label }}</span>
+                </article>
+            {% endfor %}
+        </section>
+
+        <section class="section-block" aria-labelledby="about-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">About</p>
+                <h2 id="about-title">A focused developer building real skills through real projects.</h2>
+            </div>
+            <p class="section-text">
+                I am growing as a Python and Django developer by building complete projects,
+                understanding each part of the stack, and improving one feature at a time.
+                My goal is to create dependable web applications that are easy to use and easy to maintain.
+            </p>
+        </section>
+
+        <section class="section-block recommendation-section" id="recommendation" aria-labelledby="recommendation-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">Recommendation</p>
+                <h2 id="recommendation-title">A good word for my CV.</h2>
+            </div>
+            <blockquote class="recommendation-quote">
+                <p>{{ recommendation }}</p>
+            </blockquote>
+        </section>
+
+        <section class="section-block" id="skills" aria-labelledby="skills-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">Skills</p>
+                <h2 id="skills-title">Tools I am using and improving.</h2>
+            </div>
+            <ul class="skill-list">
+                {% for skill in skills %}
+                    <li class="skill-pill" data-skill-level="{{ skill.level }}">
+                        <span class="skill-topline">
+                            <strong>{{ skill.name }}</strong>
+                            <span>{{ skill.level }}%</span>
+                        </span>
+                        <span class="skill-focus">{{ skill.focus }}</span>
+                        <span class="skill-meter" aria-hidden="true">
+                            <span></span>
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="section-block" id="projects" aria-labelledby="projects-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">Projects</p>
+                <h2 id="projects-title">Selected work.</h2>
+            </div>
+            <div class="project-grid">
+                {% for project in projects %}
+                    <article class="project-card interactive-card" tabindex="0" data-tilt>
+                        <p class="project-tools">{{ project.tools }}</p>
+                        <h3>{{ project.name }}</h3>
+                        <p>{{ project.description }}</p>
+                        <p class="project-impact">{{ project.impact }}</p>
+                        {% if project.url %}
+                            <a class="project-link" href="{{ project.url }}">Open project</a>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section-block split-section" aria-labelledby="strengths-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">Strengths</p>
+                <h2 id="strengths-title">How I work.</h2>
+            </div>
+            <ul class="check-list">
+                {% for strength in strengths %}
+                    <li>{{ strength }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="section-block" id="experience" aria-labelledby="experience-title" data-reveal>
+            <div class="section-heading">
+                <p class="eyebrow">Experience</p>
+                <h2 id="experience-title">What I bring.</h2>
+            </div>
+            <div class="timeline">
+                {% for item in experience %}
+                    <article class="timeline-item">
+                        <div>
+                            <p class="period">{{ item.period }}</p>
+                            <h3>{{ item.title }}</h3>
+                            <p class="company">{{ item.company }}</p>
+                        </div>
+                        <p>{{ item.details }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section-block two-column" aria-labelledby="education-title" data-reveal>
+            <div>
+                <div class="section-heading">
+                    <p class="eyebrow">Education</p>
+                    <h2 id="education-title">Learning path.</h2>
+                </div>
+                <ul class="plain-list">
+                    {% for item in education %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <div class="section-heading">
+                    <p class="eyebrow">Next</p>
+                    <h2>Growth plan.</h2>
+                </div>
+                <ul class="plain-list">
+                    {% for item in next_steps %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <section class="section-block contact-section" aria-labelledby="contact-title" data-reveal>
+            <div class="contact-panel interactive-card" id="contact" data-tilt>
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact-title">Let us build something useful.</h2>
+                <p>Email: <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+                <p>Phone: <a href="tel:{{ profile.phone_href }}">{{ profile.phone }}</a></p>
+                <p>GitHub: <a href="{{ profile.github }}">{{ profile.github }}</a></p>
+                <p>LinkedIn: <a href="{{ profile.linkedin }}">{{ profile.linkedin }}</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>{{ profile.name }} | {{ profile.role }}</p>
+    </footer>
+</body>
+</html>

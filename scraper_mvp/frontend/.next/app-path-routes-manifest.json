@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/admin/page": "/admin",
+  "/jobs/create/page": "/jobs/create",
+  "/jobs/[id]/page": "/jobs/[id]",
+  "/page": "/",
+  "/results/[jobId]/page": "/results/[jobId]",
+  "/workers/page": "/workers"
+}

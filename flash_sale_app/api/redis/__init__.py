@@ -1,0 +1,1 @@
+"""Redis stock reservation layer."""

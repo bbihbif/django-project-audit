@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/learning_tracker.css' %}?v=1">
+    <script defer src="{% static 'js/learning_tracker.js' %}?v=1"></script>
+</head>
+<body>
+    <div class="sr-only">
+        Django learning tracker with sessions, goals, resources, streaks,
+        XP, dashboard aggregation, charts, protected-model architecture, and JSON APIs.
+    </div>
+    <div id="learning-tracker"></div>
+</body>
+</html>

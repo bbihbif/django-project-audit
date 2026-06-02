@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(40, 215, 160, 0.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 34%),
+    #08111f;
+  color: #edf6ff;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.console-scroll {
+  scrollbar-color: #28d7a0 #101c2e;
+  scrollbar-width: thin;
+}

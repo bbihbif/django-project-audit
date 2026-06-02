@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/file_processing.css' %}?v=1">
+    <script defer src="{% static 'js/file_processing.js' %}?v=1"></script>
+</head>
+<body>
+    <div class="sr-only">
+        {{ title }} using Django, chunked uploads, presigned URL sessions,
+        security validation, async processing jobs, metadata extraction,
+        compression, thumbnails, signed links, and audit logging.
+    </div>
+    <div id="file-processing-app" data-resume="{{ resume_bullet }}"></div>
+</body>
+</html>

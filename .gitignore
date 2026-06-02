@@ -1,0 +1,26 @@
+# Environment variables
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+_pycache_/
+*.pyc
+
+# SQLite databases
+db.sqlite3
+
+# PyCharm
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#node_modules
+node_modules/

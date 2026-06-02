@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/notification_engine.css' %}?v=1">
+    <script defer src="{% static 'js/notification_engine.js' %}?v=1"></script>
+</head>
+<body>
+    <div class="sr-only">
+        {{ title }} using Django async services, Kafka-style topics, retries,
+        dead-letter queues, event replay, multi-tenant models, observability,
+        and JavaScript frontend APIs.
+    </div>
+    <div id="notification-app" data-resume="{{ resume_bullet }}"></div>
+</body>
+</html>

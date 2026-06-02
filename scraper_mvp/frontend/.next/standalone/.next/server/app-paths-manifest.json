@@ -1,0 +1,9 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/jobs/create/page": "app/jobs/create/page.js",
+  "/jobs/[id]/page": "app/jobs/[id]/page.js",
+  "/page": "app/page.js",
+  "/results/[jobId]/page": "app/results/[jobId]/page.js",
+  "/workers/page": "app/workers/page.js"
+}
